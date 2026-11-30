@@ -1,0 +1,13 @@
+{% extends "workshops/base.html" %}
+{% block title %}Upcoming workshops{% endblock %}
+{% block content %}
+<section class="hero"><h1>Ideas meet action.</h1><p>Discover hands-on technical workshops, research colloquia and seminars hosted by the department.</p>
+{% if user.is_authenticated %}<a class="button" href="{% url 'add_workshop' %}">Create a workshop</a> <a class="button secondary" href="{% url 'submit_proposal' %}">Submit proposal</a>{% else %}<a class="button" href="{% url 'signup' %}">Join the community</a>{% endif %}</section>
+<div class="section-heading"><h2>Upcoming workshops</h2><span class="meta">{{ page_obj.paginator.count }} session(s)</span></div>
+<div class="grid">
+{% for item in page_obj %}
+<article class="card"><span class="badge">Upcoming</span><h2>{{ item.title }}</h2><p class="meta">🎤 {{ item.speaker_name }}<br>📅 {{ item.session_date|date:"d M Y, g:i A" }}<br>📍 {{ item.venue }}<br>💺 {{ item.seat_limit }} seats</p><p>{{ item.description|truncatewords:22 }}</p><div class="actions"><a class="button" href="{% url 'workshop_detail' item.pk %}">View details</a>{% if user == item.created_by or user.is_staff %}<a class="button secondary" href="{% url 'edit_workshop' item.pk %}">Edit</a>{% endif %}</div></article>
+{% empty %}<div class="panel empty">No upcoming workshops yet. Sign in to add the first one.</div>{% endfor %}
+</div>
+{% include "workshops/pagination.html" %}
+{% endblock %}

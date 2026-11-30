@@ -1,0 +1,32 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Workshop Portal{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'workshops/style.css' %}">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="{% url 'workshop_list' %}">Workshop Portal</a>
+  <nav>
+    <a href="{% url 'workshop_list' %}">Home</a>
+    {% if user.is_authenticated %}
+      <a href="{% url 'add_workshop' %}">Add workshop</a>
+      <a href="{% url 'profile' %}">Profile</a>
+      <span class="nav-user">Hi, {{ user.username }}</span>
+      <form class="inline-form" method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="link-button" type="submit">Logout</button></form>
+    {% else %}
+      <a href="{% url 'login' %}">Login</a>
+      <a class="nav-cta" href="{% url 'signup' %}">Sign up</a>
+    {% endif %}
+  </nav>
+</header>
+<main class="container">
+  {% if messages %}{% for message in messages %}<div class="message">{{ message }}</div>{% endfor %}{% endif %}
+  {% block content %}{% endblock %}
+</main>
+<footer>Built with Django · Full Stack Web Development Practical</footer>
+</body>
+</html>

@@ -1,0 +1,1 @@
+{% extends "workshops/base.html" %}{% block content %}<div class="panel"><h1>Delete workshop?</h1><p>Are you sure you want to delete “{{ object }}”?</p><form method="post">{% csrf_token %}<button class="button danger" type="submit">Yes, delete</button> <a class="button secondary" href="{% url 'workshop_list' %}">Cancel</a></form></div>{% endblock %}
