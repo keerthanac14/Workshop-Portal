@@ -42,7 +42,7 @@ from .forms import WorkshopForm, ProposalForm
 
 def workshop_list(request):
     items = Workshop.objects.filter(session_date__gte=timezone.now()).order_by("session_date")
-    paginator = Paginator(items, 5)
+    paginator = Paginator(items, 3)
     page_obj = paginator.get_page(request.GET.get("page"))
     return render(request, "workshops/workshop_list.html", {"page_obj":page_obj})
 
